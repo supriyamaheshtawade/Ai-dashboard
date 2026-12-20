@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Updates</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12181d">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ff;--card:#fff;--ink:#1d1b3a;--mute:#6b6a86;--line:#e3e1f5;--pri:#5a4bf0;--onpri:#fff;--ok:#12a36b;--soft:#ecebff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13132a;--card:#1d1d3b;--ink:#f1f0ff;--mute:#a3a2c4;--line:#2d2d52;--pri:#8c80ff;--onpri:#13132a;--ok:#3ddc97;--soft:#26264a}}
+:root[data-theme=dark]{--bg:#13132a;--card:#1d1d3b;--ink:#f1f0ff;--mute:#a3a2c4;--line:#2d2d52;--pri:#8c80ff;--onpri:#13132a;--ok:#3ddc97;--soft:#26264a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+.top{display:flex;align-items:center;gap:10px;padding:14px 24px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;flex:1}
+.ib{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;cursor:pointer}
+.pri{background:var(--pri);color:var(--onpri);border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+main{max-width:1000px;margin:0 auto;padding:24px}
+.hero{background:linear-gradient(135deg,var(--pri),#ff7ab6);color:#fff;border-radius:24px;padding:26px}
+.hero h1{margin:0 0 4px;font-size:30px;line-height:1.2}
+.hero p{margin:0 0 16px;opacity:.92}
+.bar{height:12px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .5s}
+.tabs{display:flex;gap:8px;margin:26px 0 14px;align-items:center;flex-wrap:wrap}
+.tab{font:inherit;font-weight:800;border:0;background:var(--soft);color:var(--ink);padding:10px 18px;border-radius:99px;cursor:pointer}
+.tab.on{background:var(--pri);color:var(--onpri)}
+.sp{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;position:relative;text-align:left;font:inherit;color:inherit}
+.tile.on{border-color:var(--pri)}
+.av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;background:hsl(var(--h),65%,52%);margin-bottom:10px}
+.tile b{display:block}.tile small{color:var(--mute)}
+.mini{height:7px;background:var(--soft);border-radius:9px;margin-top:10px;overflow:hidden}.mini i{display:block;height:100%;background:var(--ok)}
+.x{position:absolute;top:8px;right:8px;border:0;background:#e5484d;color:#fff;width:28px;height:28px;border-radius:50%;font-size:18px;cursor:pointer}
+.addt{border-style:dashed;display:grid;place-items:center;color:var(--pri);font-weight:800;min-height:130px}
+h2{font-size:22px;margin:30px 0 12px}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chip{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg)}
+.lesson{background:var(--card);border:1px solid var(--line);border-left:8px solid hsl(var(--h),65%,52%);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.lesson.done{opacity:.6}
+.lesson h3{margin:2px 0 4px;font-size:19px;line-height:1.3}
+.meta{color:var(--mute);font-size:14px;margin-bottom:12px}
+.tag{font-weight:800;color:hsl(var(--h),60%,45%);margin-right:8px}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+.lesson .ib.ok{color:var(--ok);border-color:var(--ok)}
+.msg{color:var(--mute);padding:20px 0}
+dialog{border:0;border-radius:22px;padding:24px;background:var(--card);color:var(--ink);width:min(92vw,380px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog input,dialog select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 12px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+</style></head><body>
+<div class="top"><div class="logo">🎓 My AI Learning</div><span id="stat" style="color:var(--mute);font-size:14px"></span>
+<button class="ib" id="r">↻ Refresh</button><button class="ib" id="th" aria-label="Switch dark or light mode"></button></div>
+<main>
+<div class="hero"><h1>What will you learn today?</h1><p id="hp"></p><div class="bar"><i id="hb" style="width:0"></i></div></div>
+<div class="tabs"><button class="tab on" data-tab="app">AI Apps</button><button class="tab" data-tab="co">AI Companies</button><span class="sp"></span><button class="ib" id="ed">Edit list</button></div>
+<div class="tiles" id="tiles"></div>
+<h2 id="lt">Your lessons</h2>
+<div class="chips"><button class="chip on" data-f="todo">To learn</button><button class="chip" data-f="done">Learned</button><button class="chip" data-f="all">All</button></div>
+<div id="feed"></div>
+</main>
+<dialog id="dlg"><form id="f" method="dialog"><b>Add to your list</b>
+<input id="n" placeholder="Name, e.g. Sora" required><select id="k"><option value="app">AI App</option><option value="co">AI Company</option></select>
+<div class="act"><button class="pri">Add</button><button class="ib" type="button" id="cx">Cancel</button></div></form></dialog>
+<script>
+const DEF=[["ChatGPT","app"],["Gemini","app"],["Claude","app"],["Midjourney","app"],["Canva AI","app"],["OpenAI","co"],["Google DeepMind","co"],["Anthropic","co"],["Meta AI","co"]];
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let src=load("src",DEF.map(([name,kind])=>({name,kind}))),cache=load("cache",{}),learned=load("learned",{}),sel=null,tab="app",flt="todo",edit=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hue=n=>[...n].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q)+"&sp=CAI%253D";
+const items=s=>(cache[s.name]||[]);
+function theme(){const t=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");$("#th").textContent=t=="dark"?"☀️ Light":"🌙 Dark";return t}
+$("#th").onclick=()=>{const n=theme()=="dark"?"light":"dark";document.documentElement.dataset.theme=n;save("theme",n);theme()};
+if(load("theme",0))document.documentElement.dataset.theme=load("theme");
+function render(){
+ theme();
+ const all=src.flatMap(items),seen=new Set(all.map(i=>i.link)),done=[...seen].filter(l=>learned[l]).length,tot=seen.size;
+ $("#hp").textContent=tot?`You learned ${done} of ${tot} new things in AI. Pick an app below and watch a tutorial.`:"Tap Refresh to load the newest AI features.";
+ $("#hb").style.width=(tot?done/tot*100:0)+"%";
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab==tab));
+ document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.f==flt));
+ $("#ed").textContent=edit?"Done":"Edit list";
+ const list=src.filter(s=>s.kind==tab);
+ $("#tiles").innerHTML=list.map(s=>{const it=items(s),d=it.filter(i=>learned[i.link]).length;
+  return `<button class="tile ${sel==s.name?"on":""}" data-n="${esc(s.name)}" style="--h:${hue(s.name)}">${edit?`<span class="x" data-x="${esc(s.name)}" role="button" aria-label="Remove ${esc(s.name)}">×</span>`:""}
+  <div class="av">${esc(s.name[0].toUpperCase())}</div><b>${esc(s.name)}</b><small>${it.length-d} to learn · ${d} learned</small><div class="mini"><i style="width:${it.length?d/it.length*100:0}%"></i></div></button>`}).join("")
+  +`<button class="tile addt" id="add">＋ Add ${tab=="app"?"app":"company"}</button>`;
+ $("#lt").textContent=sel?`Lessons: ${sel}`:"Your lessons";
+ let ls=list.filter(s=>!sel||s.name==sel).flatMap(s=>items(s).map(i=>({...i,s})));
+ const sn=new Set();ls=ls.filter(i=>!sn.has(i.link)&&sn.add(i.link));
+ ls=ls.filter(i=>flt=="all"||(flt=="done")==!!learned[i.link]).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,40);
+ $("#feed").innerHTML=ls.length?ls.map(i=>{const d=new Date(i.date),ds=isNaN(d)?"":d.toLocaleDateString(undefined,{day:"numeric",month:"short"});
+  return `<div class="lesson ${learned[i.link]?"done":""}" style="--h:${hue(i.s.name)}"><div class="meta"><span class="tag">${esc(i.s.name)}</span>${ds}${i.by?" · "+esc(i.by):""}</div>
+  <h3>${esc(i.title)}</h3><div class="act" style="margin-top:12px">
+  <a class="pri" href="${yt(i.s.name+" "+i.title)}" target="_blank" rel="noopener">▶ Watch tutorial</a>
+  <a class="ib" href="${esc(i.link)}" target="_blank" rel="noopener">Read news</a>
+  <button class="ib ${learned[i.link]?"ok":""}" data-l="${esc(i.link)}">${learned[i.link]?"✓ Learned":"Mark as learned"}</button></div></div>`}).join(""):
+  `<div class="msg">${flt=="todo"?"Nothing left to learn here. Great job! 🎉 Check again later.":"Nothing here yet."}</div>`;
+}
+async function get(s){
+ const q=(s.kind=="app"?`"${s.name}" new feature update`:`"${s.name}" launches new AI`)+" when:30d";
+ const rss="https://news.google.com/rss/search?q="+encodeURIComponent(q)+"&hl=en-IN&gl=IN&ceid=IN:en";
+ const j=await(await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss))).json();
+ if(j.status!="ok")throw 0;
+ cache[s.name]=j.items.slice(0,12).map(i=>({title:i.title.replace(/\s-\s[^-]+$/,""),link:i.link,date:i.pubDate.replace(" ","T")+"Z",by:(i.title.match(/\s-\s([^-]+)$/)||[])[1]||""}));
+}
+async function refresh(){
+ $("#stat").textContent="Updating…";let bad=0;
+ await Promise.all(src.map(s=>get(s).catch(()=>bad++)));
+ save("cache",cache);render();
+ $("#stat").textContent=bad?`${bad} failed, showing saved`:"Updated "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+}
+document.addEventListener("click",e=>{const t=e.target;
+ let b;
+ if(b=t.closest("[data-x]")){e.stopPropagation();src=src.filter(s=>s.name!=b.dataset.x);if(sel==b.dataset.x)sel=null;save("src",src);return render()}
+ if(b=t.closest("[data-n]")){sel=sel==b.dataset.n?null:b.dataset.n;return render()}
+ if(b=t.closest("[data-tab]")){tab=b.dataset.tab;sel=null;return render()}
+ if(b=t.closest("[data-f]")){flt=b.dataset.f;return render()}
+ if(b=t.closest("[data-l]")){const l=b.dataset.l;learned[l]?delete learned[l]:learned[l]=1;save("learned",learned);return render()}
+ if(t.closest("#add"))$("#dlg").showModal();
+});
+$("#ed").onclick=()=>{edit=!edit;render()};
+$("#cx").onclick=()=>$("#dlg").close();
+$("#r").onclick=refresh;
+$("#f").onsubmit=async()=>{const name=$("#n").value.trim();if(!name||src.some(s=>s.name.toLowerCase()==name.toLowerCase()))return;
+ const s={name,kind:$("#k").value};src.push(s);save("src",src);tab=s.kind;$("#n").value="";render();
+ try{await get(s);save("cache",cache);render()}catch(e){$("#stat").textContent="Could not load "+name}};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();refresh();setInterval(refresh,15*60*1000);
+</script></body></html>
